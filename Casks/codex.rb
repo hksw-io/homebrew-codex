@@ -2,11 +2,11 @@ cask "codex" do
   arch arm: "aarch64", intel: "x86_64"
   os macos: "apple-darwin", linux: "unknown-linux-musl"
 
-  version "0.175.0-alpha.6"
-  sha256 arm:          "f330d721a2665b98802c16e82a88d95353c0cffe5a867ca2b8270f26162c9728",
-         intel:        "8dc0bfa44c5ba49cd9d5f951f5cdcb51089d83d8873b9c0c5e169bb432aac170",
-         arm64_linux:  "8b4ab09f7ed8ceadb88411dfeff9a6e9419cd95b781542eef15077956196b7ec",
-         x86_64_linux: "bdce87f0a4b65bc6278b954c0c4ba6d762156f45e78b5512f7e768cb83920997"
+  version "0.175.0-alpha.7"
+  sha256 arm:          "f3cbf1597b07cd2e8b9bc9d182c63060fdaeb05894d513bc4febe7513bd6147f",
+         intel:        "3d8fa1213756d5ab41432e732699a5259065269f40a9879afc333a7817f91e2c",
+         arm64_linux:  "6b38745687c0ac0c81a12572cd98246bcba9fbb064f14f955f50b2f765d3ffd2",
+         x86_64_linux: "25f821f6315a93f0adb7d5e7581bb04bb6f048b8ee48e79b54d31defc2e33b72"
 
   url "https://github.com/openai/codex/releases/download/rust-v#{version}/codex-package-#{arch}-#{os}.tar.gz"
   name "Codex"
