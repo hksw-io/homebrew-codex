@@ -2,13 +2,23 @@ cask "codex" do
   arch arm: "aarch64", intel: "x86_64"
   os macos: "apple-darwin", linux: "unknown-linux-musl"
 
-  version "0.181.0-alpha.15"
-  sha256 arm:          "07971ef555408e4b419a37ba5a8d8a4dcef63e054045cf9e61e5a75749e15ba8",
-         intel:        "84d52fac57eccd664d48cc27485d8f0aa71647ec86b5cd4f824285dba632d653",
-         arm64_linux:  "36d99b9faeeb4757429bceeb16b49e9fcc6fc9aba2167b14a51083f429aa8682",
-         x86_64_linux: "42e213b1df0529250b9b6d51a821c8c706fe2ecae039ddb76909daf7eb01406a"
+  version "0.181.0-alpha.16"
+  sha256 arm:          "cf333b1ecfa98abf625a77c7be7066f3ae95936ef0835f5c6fd761404cece0dc",
+         intel:        "f86786282d69d1988d78ea1ad9b5d7f7f439be2904dc5272a0d6e61d7b44a3d6",
+         arm64_linux:  "8a27179b0d68b90ae979327e1c6c989fbcae8b093124a8f32b3a84d62b519510",
+         x86_64_linux: "dc3fd90b52b2dd70c28a00b961248a670c7eba9cbad619674dd848331ba00696"
 
-  url "https://github.com/openai/codex/releases/download/rust-v#{version}/codex-package-#{arch}-#{os}.tar.gz"
+  if OS.mac?
+    if Hardware::CPU.arm?
+      url "https://github.com/openai/codex/releases/download/rust-v#{version}/codex-package-aarch64-apple-darwin.tar.gz"
+    else
+      url "https://github.com/openai/codex/releases/download/rust-v#{version}/codex-package-x86_64-apple-darwin.tar.gz"
+    end
+  elsif Hardware::CPU.arm?
+    url "https://github.com/openai/codex/releases/download/rust-v#{version}/codex-package-aarch64-unknown-linux-musl.tar.gz"
+  else
+    url "https://github.com/openai/codex/releases/download/rust-v#{version}/codex-package-x86_64-unknown-linux-musl.tar.zst"
+  end
   name "Codex"
   desc "OpenAI's coding agent that runs in your terminal"
   homepage "https://github.com/openai/codex"
